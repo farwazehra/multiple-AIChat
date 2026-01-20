@@ -1,0 +1,100 @@
+/* Keep custom CSS here if needed. Design unchanged. */
+
+/* AI Platform Integration Styles */
+#orisHubSection {
+  transition: all 0.3s ease-in-out;
+}
+
+#orisHubSection.absolute {
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 1.5rem !important;
+}
+
+#orisHubSection.absolute .oris-hub-title {
+  font-size: 2rem !important;
+}
+
+#orisHubSection.absolute .oris-hub-tagline {
+  font-size: 0.875rem !important;
+}
+
+#orisHubSection.absolute .oris-hub-content {
+  margin-bottom: 1rem !important;
+}
+
+#responseArea {
+  min-height: 500px;
+}
+
+.tab-content {
+  padding: 1rem 0;
+  line-height: 1.6;
+}
+
+.tab-btn.active {
+  border-bottom-color: #4EA3F2 !important;
+  color: #4EA3F2 !important;
+}
+
+.dark .tab-btn.active {
+  border-bottom-color: #8E63F5 !important;
+  color: #8E63F5 !important;
+}
+
+/* Smooth transitions for tab switching */
+.tab-content {
+  animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gemini-style Features */
+#toolsDropdown {
+  animation: slideDown 0.2s ease-out;
+  display: block !important;
+}
+
+#toolsDropdown.hidden {
+  display: none !important;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tool-option:hover,
+.speed-option:hover {
+  background-color: rgba(78, 163, 242, 0.1);
+}
+
+.dark .tool-option:hover,
+.dark .speed-option:hover {
+  background-color: rgba(142, 99, 245, 0.15);
+}
+
+.suggested-prompt:hover {
+  border-color: #4EA3F2;
+  color: #4EA3F2;
+}
+
+.dark .suggested-prompt:hover {
+  border-color: #8E63F5;
+  color: #8E63F5;
+}

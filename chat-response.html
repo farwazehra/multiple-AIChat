@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORIS Hub — Chat Response</title>
+
+  <link rel="stylesheet" href="chat-response.css" />
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="chat-response.js"></script>
+</head>
+
+<body class="h-full bg-slate-50 text-slate-900 dark:bg-oris-bg dark:text-oris-text">
+  <div class="min-h-full">
+    <!-- App Shell -->
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside class="w-72 shrink-0 border-r border-slate-200/70 dark:border-oris-line bg-white/70 dark:bg-oris-sidebar backdrop-blur">
+        <div class="px-5 py-4 border-b border-slate-200/70 dark:border-oris-line">
+          <div class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-oris-brand to-oris-brand2 shadow-soft"></div>
+            <div>
+              <div class="text-lg font-semibold tracking-wide">ORIS Hub</div>
+              <div class="text-xs text-slate-500 dark:text-oris-muted">AI Infrastructure & Workflows</div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="px-3 py-4 space-y-1 text-sm">
+<!-- Smart Dashboard (link + dropdown) -->
+<div class="flex items-center gap-1">
+  <a href="index.html" data-nav="dashboard"
+     class="navlink flex-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5">
+    <span class="i">🏠</span><span>Smart Dashboard</span>
+  </a>
+  <button type="button"
+          class="dd-toggle w-10 h-10 grid place-items-center rounded-xl text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5"
+          data-dd="smartDashboard" aria-label="Smart Dashboard dropdown">
+    <span class="dd-chevron transition">▾</span>
+  </button>
+</div>
+<div class="dd hidden pl-4 pr-2 space-y-1" data-dd-panel="smartDashboard">
+  <a href="index.html?tab=ai-resource-utilization" data-nav="dashboard"
+     class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">AI Resource Utilization</a>
+  <a href="index.html?tab=active-workflows" data-nav="dashboard"
+     class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">Active Workflows</a>
+  <a href="index.html?tab=external-ai-usage" data-nav="dashboard"
+     class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">External AI Usage</a>
+  <a href="index.html?tab=recent-activity" data-nav="dashboard"
+     class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">Recent Activity</a>
+</div>
+<a href="#/projects" data-nav="projects"
+             class="navlink flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5">
+            <span>📁</span><span>Projects</span>
+          </a>
+
+          <!-- AI Servers (link + dropdown) -->
+          <div class="flex items-center gap-1">
+            <a href="#/ai-servers" data-nav="ai-servers"
+               class="navlink flex-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5">
+              <span>🗄️</span><span>AI Servers</span>
+            </a>
+            <button type="button"
+                    class="dd-toggle w-10 h-10 grid place-items-center rounded-xl text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5"
+                    data-dd="aiServers" aria-label="AI Servers dropdown">
+              <span class="dd-chevron transition">▾</span>
+            </button>
+          </div>
+          <div class="dd hidden pl-4 pr-2 space-y-1" data-dd-panel="aiServers">
+<a href="#/ai-servers?tab=ai-interface" data-nav="ai-servers"
+   class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">AI Interface</a>
+<a href="#/ai-servers?tab=automated-workflow" data-nav="ai-servers"
+   class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">Automated Workflow</a>
+<a href="#/ai-servers?tab=server-overview" data-nav="ai-servers"
+   class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">Server Overview</a>
+<a href="#/ai-servers?tab=network-throughput" data-nav="ai-servers"
+   class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">Network Throughput</a>
+<a href="#/ai-servers?tab=alerts-compliance" data-nav="ai-servers"
+   class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">Alerts &amp; Compliance</a>
+<a href="#/ai-servers?tab=service-maintenance" data-nav="ai-servers"
+   class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">Service &amp; Maintenance</a>
+<a href="#/ai-servers?tab=utilization-by-node" data-nav="ai-servers"
+   class="navlink block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">Utilization by Node</a>
+          </div>
+
+          <!-- Data & Models dropdown -->
+          <button type="button" class="dd-toggle w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5"
+                  data-dd="dataModels">
+            <span class="flex items-center gap-3"><span>📦</span><span>Data & Models</span></span>
+            <span class="dd-chevron transition">▾</span>
+          </button>
+          <div class="dd hidden pl-4 pr-2 space-y-1" data-dd-panel="dataModels">
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/models/chatgpt">ChatGPT</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/models/claude">Claude</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/models/gemini">Gemini</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/models/llama">LLaMA</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/models/mistral">Mistral</a>
+          </div>
+
+          <!-- AI per sectors dropdown -->
+          <button type="button" class="dd-toggle w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5"
+                  data-dd="sectors">
+            <span class="flex items-center gap-3"><span>🧩</span><span>AI per Sectors</span></span>
+            <span class="dd-chevron transition">▾</span>
+          </button>
+          <div class="dd hidden pl-4 pr-2 space-y-1" data-dd-panel="sectors">
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/sectors/video">Video</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/sectors/image">Image</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/sectors/voice">Voice</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/sectors/code">Code</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/sectors/finance">Finance</a>
+            <a class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5" href="#/sectors/marketing">Marketing</a>
+          </div>
+
+          <!-- Work Flow dropdown (NEW) -->
+          <button type="button"
+            class="dd-toggle w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5"
+            data-dd="workflows">
+            <span class="flex items-center gap-3">
+              <span>🔁</span>
+              <span>Work Flow</span>
+            </span>
+            <span class="dd-chevron transition">▾</span>
+          </button>
+
+          <div class="dd hidden pl-4 pr-2 space-y-1" data-dd-panel="workflows">
+            <a href="#/workflow/real-estate"
+              class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">
+              Real Estate Work Flow
+            </a>
+
+            <a href="#/workflow/hiring"
+              class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">
+              Hiring Work Flow
+            </a>
+
+            <a href="#/workflow/healthcare"
+              class="block rounded-xl px-3 py-2 text-slate-600 hover:bg-slate-100 dark:text-oris-muted dark:hover:bg-white/5">
+              Healthcare Work Flow
+            </a>
+          </div>
+
+
+          <div class="pt-3 mt-3 border-t border-slate-200/70 dark:border-oris-line">
+            <a href="#/monitoring" class="navlink flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5"><span>📈</span><span>Monitoring</span></a>
+            <a href="#/support" class="navlink flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5"><span>🎧</span><span>Support</span></a>
+            <a href="#/settings" class="navlink flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-oris-text dark:hover:bg-white/5"><span>⚙️</span><span>Settings</span></a>
+          </div>
+        </nav>
+
+        <div class="px-5 pb-5 mt-auto space-y-4">
+          <div class="rounded-2xl border border-slate-200/70 dark:border-oris-line bg-white/60 dark:bg-white/5 p-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-medium">Theme</div>
+                <div class="text-xs text-slate-500 dark:text-oris-muted">Dark / Light</div>
+              </div>
+              <button id="themeToggle" role="switch" aria-checked="true"
+                class="relative inline-flex h-7 w-12 items-center rounded-full border border-slate-200 dark:border-oris-line bg-slate-200 dark:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-oris-brand/40">
+              <span id="themeKnob" class="inline-block h-5 w-5 translate-x-1 rounded-full bg-white shadow-soft transition"></span>
+            </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="flex-1 min-w-0 flex flex-col min-h-0">
+        <!-- Topbar -->
+        <header class="sticky top-0 z-10 border-b border-slate-200/70 dark:border-oris-line bg-white/60 dark:bg-oris-panel/70 backdrop-blur shrink-0">
+          <div class="px-6 py-4 flex items-center justify-between gap-4">
+            <div>
+              <h1 class="text-xl font-semibold tracking-tight">Chat Conversation</h1>
+              <p class="text-sm text-slate-500 dark:text-oris-muted">AI-powered responses and insights</p>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+              <div
+                class="hidden md:flex items-center gap-2 rounded-2xl border border-slate-200 dark:border-oris-line bg-white dark:bg-white/5 px-3 py-2">
+                <span class="text-slate-500 dark:text-oris-muted" aria-hidden="true">&#128270;</span>
+                <input
+                  class="bg-transparent outline-none text-sm w-56 placeholder:text-slate-400 dark:placeholder:text-oris-muted"
+                  placeholder="Search servers, jobs, models&#8230;" />
+              </div>
+              <!-- Language dropdown -->
+              <div class="relative">
+                <button id="langBtn" type="button"
+                  class="flex items-center justify-center sm:justify-start gap-2 rounded-2xl border border-slate-200 dark:border-oris-line bg-white dark:bg-white/5 w-10 h-10 sm:w-auto sm:h-auto px-0 sm:px-3 py-0 sm:py-2 text-sm text-slate-700 dark:text-oris-text hover:bg-slate-50 dark:hover:bg-white/10 whitespace-nowrap">
+                  <span class="sm:hidden" aria-hidden="true">&#127760;</span>
+                  <span id="langLabel" class="hidden sm:inline">English</span>
+                  <span class="hidden sm:inline text-slate-500 dark:text-oris-muted">&#9662;</span>
+                </button>
+                <div id="langMenu"
+                  class="hidden absolute right-0 mt-2 w-40 rounded-2xl border border-slate-200/70 dark:border-oris-line bg-white/95 dark:bg-oris-panel/95 backdrop-blur shadow-soft overflow-hidden z-20">
+                  <button type="button"
+                    class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-white/5"
+                    data-lang="English">English</button>
+                  <button type="button"
+                    class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-white/5"
+                    data-lang="Fran&#231;ais">Fran&#231;ais</button>
+                  <button type="button"
+                    class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-white/5"
+                    data-lang="Deutsch">Deutsch</button>
+                  <button type="button"
+                    class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-white/5"
+                    data-lang="Italiano">Italiano</button>
+                </div>
+              </div>
+
+              <!-- User profile dropdown -->
+              <div class="relative">
+                <button id="profileBtn" type="button"
+                  class="w-10 h-10 grid place-items-center rounded-2xl border border-slate-200 dark:border-oris-line bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10"
+                  aria-label="User profile">
+                  <span aria-hidden="true">&#128100;</span>
+                </button>
+                <div id="profileMenu"
+                  class="hidden absolute right-0 mt-2 w-56 rounded-2xl border border-slate-200/70 dark:border-oris-line bg-white/95 dark:bg-oris-panel/95 backdrop-blur shadow-soft overflow-hidden z-20">
+                  <button id="openProfileModal" type="button"
+                    class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-white/5">Update
+                    profile</button>
+                  <button id="openSwitchAccount" type="button"
+                    class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-white/5">Switch
+                    account</button>
+                  <div class="h-px bg-slate-200/70 dark:bg-oris-line"></div>
+                  <button id="logoutBtn" type="button"
+                    class="w-full text-left px-4 py-2 text-sm hover:bg-slate-100 dark:hover:bg-white/5">Logout</button>
+                </div>
+              </div>
+          </div>
+          
+        </header>
+
+        <!-- Content -->
+        <div class="flex flex-1 gap-6 p-6 pb-24 overflow-hidden min-h-0">
+          <!-- Left Section: Chat -->
+          <div class="flex-1 flex flex-col gap-6 min-h-0" id="mainContent">
+            <!-- Chat Conversation -->
+            <div class="flex-1 rounded-3xl border border-slate-200/70 dark:border-oris-line bg-white/60 dark:bg-oris-panel/50 backdrop-blur flex flex-col relative min-h-0 overflow-hidden">
+              <!-- Chat Messages - Scrollable -->
+              <div class="flex-1 overflow-y-auto space-y-6 p-6 pb-6 min-h-0">
+                <!-- User Message -->
+                <div class="flex justify-end">
+                  <div class="w-full flex gap-3 justify-end">
+                    <div class="flex flex-col items-end gap-2">
+                      <div class="bg-gradient-to-r from-oris-brand to-oris-brand2 text-white rounded-2xl rounded-tr-sm px-5 py-3 shadow-lg">
+                        <p class="text-sm leading-relaxed">What is LLM?</p>
+                      </div>
+                      <div class="text-xs text-slate-500 dark:text-oris-muted">Just now</div>
+                    </div>
+                    <div class="h-8 w-8 rounded-full bg-gradient-to-br from-oris-brand to-oris-brand2 flex items-center justify-center text-white text-sm font-semibold shadow-soft shrink-0">
+                      U
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LLM Provider Selection Row -->
+                <div class="flex items-center gap-2 pl-11 pr-2 py-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <button class="llm-provider-btn active flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition bg-gradient-to-r from-oris-brand/10 to-oris-brand2/10 dark:from-oris-brand/20 dark:to-oris-brand2/20 border-oris-brand/50 dark:border-oris-brand/60 text-oris-brand dark:text-oris-brand2 hover:from-oris-brand/20 hover:to-oris-brand2/20 dark:hover:from-oris-brand/30 dark:hover:to-oris-brand2/30" data-provider="chatgpt">
+                      <span class="text-base">🤖</span>
+                      <span>ChatGPT</span>
+                    </button>
+                    <button class="llm-provider-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 text-slate-700 dark:text-oris-text hover:bg-white dark:hover:bg-white/10 hover:border-oris-brand/50 dark:hover:border-oris-brand/60 transition" data-provider="claude">
+                      <span class="text-base">🧠</span>
+                      <span>Claude</span>
+                    </button>
+                    <button class="llm-provider-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 text-slate-700 dark:text-oris-text hover:bg-white dark:hover:bg-white/10 hover:border-oris-brand/50 dark:hover:border-oris-brand/60 transition" data-provider="gemini">
+                      <span class="text-base">💎</span>
+                      <span>Gemini</span>
+                    </button>
+                    <button class="llm-provider-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 text-slate-700 dark:text-oris-text hover:bg-white dark:hover:bg-white/10 hover:border-oris-brand/50 dark:hover:border-oris-brand/60 transition" data-provider="llama">
+                      <span class="text-base">🦙</span>
+                      <span>LLaMA</span>
+                    </button>
+                    <button class="llm-provider-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 text-slate-700 dark:text-oris-text hover:bg-white dark:hover:bg-white/10 hover:border-oris-brand/50 dark:hover:border-oris-brand/60 transition" data-provider="mistral">
+                      <span class="text-base">🌬️</span>
+                      <span>Mistral</span>
+                    </button>
+                    <button class="llm-provider-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 text-slate-700 dark:text-oris-text hover:bg-white dark:hover:bg-white/10 hover:border-oris-brand/50 dark:hover:border-oris-brand/60 transition" data-provider="summary">
+                      <span class="text-base">📊</span>
+                      <span>Summary</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- AI Response -->
+                <div class="flex justify-start">
+                  <div class="w-full flex gap-3">
+                    <div class="h-8 w-8 rounded-full bg-gradient-to-br from-oris-brand2 to-oris-brand flex items-center justify-center text-white text-sm font-semibold shadow-soft shrink-0">
+                      AI
+                    </div>
+                    <div class="flex flex-col items-start gap-2 flex-1">
+                      <div class="bg-white dark:bg-oris-card rounded-2xl rounded-tl-sm border border-slate-200/70 dark:border-oris-line px-5 py-3 shadow-lg w-full">
+                        <div id="aiResponseContent" class="prose dark:prose-invert max-w-none text-slate-900 dark:text-oris-text text-sm leading-relaxed">
+                          <p class="mb-3">
+                            <strong>LLM</strong> stands for <strong>Large Language Model</strong>. It's a type of artificial intelligence system that has been trained on vast amounts of text data to understand and generate human-like language.
+                          </p>
+                          <p class="mb-3">
+                            Key characteristics of LLMs include:
+                          </p>
+                          <ul class="list-disc list-inside mb-3 space-y-1 ml-4">
+                            <li><strong>Scale:</strong> They contain billions or even trillions of parameters, allowing them to capture complex patterns in language</li>
+                            <li><strong>Versatility:</strong> They can perform a wide range of tasks including text generation, translation, summarization, question answering, and code generation</li>
+                            <li><strong>Context Understanding:</strong> They can understand context and maintain conversations over multiple turns</li>
+                            <li><strong>Few-shot Learning:</strong> They can learn new tasks from just a few examples without extensive retraining</li>
+                          </ul>
+                          <p class="mb-3">
+                            Popular examples include GPT-4, Claude, Gemini, and LLaMA. These models power many modern AI applications like chatbots, content creation tools, coding assistants, and more.
+                          </p>
+                          <p>
+                            LLMs work by predicting the next word or token in a sequence based on the context provided, using transformer architecture that allows them to process and understand relationships between words across long distances in text.
+                          </p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-oris-muted">
+                        <span>Just now</span>
+                        <span>•</span>
+                        <button class="hover:text-oris-brand dark:hover:text-oris-brand2 transition">👍</button>
+                        <button class="hover:text-oris-brand dark:hover:text-oris-brand2 transition">👎</button>
+                        <button class="hover:text-oris-brand dark:hover:text-oris-brand2 transition">📋 Copy</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Section: Recent Conversations -->
+          <aside class="w-56 shrink-0">
+            <div class="rounded-3xl border border-slate-200/70 dark:border-oris-line bg-white/60 dark:bg-oris-panel/50 backdrop-blur p-4 sticky top-24">
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-oris-text mb-4 uppercase tracking-wider">Recent Conversations</h3>
+              
+              <div class="space-y-3">
+                <!-- Conversation Item 1 -->
+                <a href="chat-response.html" class="block w-full text-left rounded-2xl border border-oris-brand/30 dark:border-oris-brand/40 bg-gradient-to-r from-oris-brand/10 to-oris-brand2/10 dark:from-oris-brand/20 dark:to-oris-brand2/20 hover:from-oris-brand/20 hover:to-oris-brand2/20 dark:hover:from-oris-brand/30 dark:hover:to-oris-brand2/30 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Just now</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="What is LLM?">What is LLM?</div>
+                </a>
+
+                <!-- Conversation Item 2 -->
+                <button class="w-full text-left rounded-2xl border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Today, 3:45 PM</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="AI model optimization strategies">AI model optimization...</div>
+                </button>
+
+                <!-- Conversation Item 3 -->
+                <button class="w-full text-left rounded-2xl border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Today, 2:20 PM</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="Data pipeline architecture review">Data pipeline...</div>
+                </button>
+
+                <!-- Conversation Item 4 -->
+                <button class="w-full text-left rounded-2xl border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Yesterday, 5:10 PM</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="Machine learning workflow setup">Machine learning workflow...</div>
+                </button>
+
+                <!-- Conversation Item 5 -->
+                <button class="w-full text-left rounded-2xl border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Yesterday, 11:30 AM</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="API integration documentation">API integration...</div>
+                </button>
+
+                <!-- Conversation Item 6 -->
+                <button class="w-full text-left rounded-2xl border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Dec 22, 4:15 PM</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="Performance benchmarking analysis">Performance benchmarking...</div>
+                </button>
+
+                <!-- Conversation Item 7 -->
+                <button class="w-full text-left rounded-2xl border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Dec 22, 9:45 AM</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="Cloud infrastructure deployment">Cloud infrastructure...</div>
+                </button>
+
+                <!-- Conversation Item 8 -->
+                <button class="w-full text-left rounded-2xl border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Dec 21, 6:30 PM</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="Security audit recommendations">Security audit...</div>
+                </button>
+
+                <!-- Conversation Item 9 -->
+                <button class="w-full text-left rounded-2xl border border-slate-200/70 dark:border-oris-line/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 p-3 transition group">
+                  <div class="text-xs text-slate-500 dark:text-oris-muted mb-1 group-hover:text-slate-600 dark:group-hover:text-oris-text">Dec 21, 1:00 PM</div>
+                  <div class="text-sm font-medium text-slate-900 dark:text-oris-text truncate" title="User experience design feedback">User experience design...</div>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Chat Input - Fixed at Bottom of Screen -->
+        <div class="fixed bottom-0 left-72 right-56 z-50">
+          <div class="max-w-3xl mx-auto px-6 py-4">
+            <div class="relative flex items-center gap-2 rounded-2xl border border-oris-brand/30 dark:border-oris-brand/50 bg-slate-50 dark:bg-oris-bg px-4 py-3 transition">
+              <input type="text" id="chatInput" placeholder="What topic should I research?" class="flex-1 bg-transparent outline-none text-slate-900 dark:text-oris-text placeholder:text-slate-400 dark:placeholder:text-oris-muted text-sm" />
+              <button class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:text-slate-400 dark:hover:text-oris-brand transition" title="Attach file">
+                <span>📎</span>
+              </button>
+              <div class="relative">
+                <button id="toolsBtn" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-oris-muted hover:bg-slate-100 dark:hover:bg-white/10 transition">
+                  <span>⚙️</span>
+                  <span>Tools</span>
+                </button>
+                <div id="toolsDropdown" class="hidden absolute right-0 bottom-full mb-2 bg-white dark:bg-oris-panel rounded-xl border border-slate-200/70 dark:border-oris-line shadow-2xl p-2 min-w-[220px] z-[9999]">
+                  <button class="tool-option w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 transition flex items-center gap-3 text-slate-700 dark:text-oris-text">
+                    <span class="text-xl">📚</span>
+                    <div class="font-medium text-sm">Guided Learning</div>
+                  </button>
+                  <button class="tool-option w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 transition flex items-center gap-3 text-slate-700 dark:text-oris-text">
+                    <span class="text-xl">🔍</span>
+                    <div class="font-medium text-sm">Deep Research</div>
+                  </button>
+                  <button class="tool-option w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 transition flex items-center gap-3 text-slate-700 dark:text-oris-text">
+                    <span class="text-xl">🎨</span>
+                    <div class="font-medium text-sm">Create images</div>
+                  </button>
+                  <button class="tool-option w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 transition flex items-center gap-3 text-slate-700 dark:text-oris-text">
+                    <span class="text-xl">📐</span>
+                    <div class="font-medium text-sm">Canvas</div>
+                  </button>
+                </div>
+                  </div>
+              <button id="sendButton" class="p-2 rounded-lg bg-gradient-to-r from-oris-brand to-oris-brand2 text-white hover:opacity-90 transition">
+                <span>➤</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+

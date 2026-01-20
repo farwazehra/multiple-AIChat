@@ -1,0 +1,160 @@
+/* Chat Response Styles */
+
+/* Tailwind Config */
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        oris: {
+          bg: '#020617',
+          panel: '#0A1022',
+          sidebar: '#060B1D',
+          card: '#0E1629',
+          card2: '#182946',
+          line: '#171C2E',
+          text: '#E6EAF2',
+          muted: '#A7B2C7',
+          brand: '#4EA3F2',
+          brand2: '#8E63F5',
+          good: '#22c55e',
+          warn: '#facc15',
+          bad: '#ef4444'
+        }
+      },
+      boxShadow: {
+        soft: "0 10px 30px rgba(0,0,0,.35)"
+      }
+    }
+  }
+}
+
+/* Chat Message Styles */
+.chat-message {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User Message Bubble */
+.user-message {
+  background: linear-gradient(135deg, #4EA3F2 0%, #8E63F5 100%);
+  color: white;
+}
+
+/* AI Message Bubble */
+.ai-message {
+  background: white;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.dark .ai-message {
+  background: #0E1629;
+  border-color: #171C2E;
+}
+
+/* Tools Dropdown */
+#toolsDropdown {
+  animation: slideUp 0.2s ease-out;
+}
+
+#toolsDropdown.hidden {
+  display: none !important;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tool-option:hover {
+  background-color: rgba(78, 163, 242, 0.1);
+}
+
+.dark .tool-option:hover {
+  background-color: rgba(142, 99, 245, 0.15);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(167, 178, 199, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 178, 199, 0.4);
+}
+
+/* Prose Styling for AI Response */
+.prose {
+  color: inherit;
+}
+
+.prose p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose ul {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Message Actions */
+.message-actions button {
+  transition: all 0.2s ease;
+}
+
+.message-actions button:hover {
+  transform: scale(1.1);
+}
+
+/* Smooth Transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
